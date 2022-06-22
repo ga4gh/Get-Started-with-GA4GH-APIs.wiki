@@ -18,88 +18,65 @@ The participants will play the roles of
   * Search, authorize, access, analyze using the hosted services
 
 ## Tutorial Steps
-1. [Check the environment](#Check the environment)
-   1. Python installation (cli -> python --version)
-   2. Docker Desktop and command line (run docker busybox)
-   3. Postman (check -> GET google.com)
-2. Run WES and DRS Starter Kit docker containers using docker-compose
-Check if the docker containers are running & confirm the service info endpoints
-3. Load 1000 genomes data into DRS
-4. Explore DRS Endpoints
-   1. GET service-info
-   2. GET object by id
-   3. Bulk request objects
-   4. OPTIONS object by id
-5. Explore WES Endpoints
-   1. GET service-info
-   2. GET runs list
-   3. POST a nextflow workflow
-   4. Monitor a run
-6. Stop and Remove all docker containers, networks, volumes and images created in step 2
 
-** Note: If you have not already done so, clone the tutorial repository and enter the working directory for Session 4:
+### 1. Check the environment
+1. Python installation (cli -> python --version)
+2. Docker Desktop and command line (run docker busybox)
+3. Postman (check -> GET google.com)
+
+### 2. Run WES and DRS Starter Kit docker containers using docker-compose
+
+If you have not already done so, clone the tutorial repository and enter the working directory for StarterKits Part 1
 
 ```
 git clone https://github.com/ga4gh/ismb-2022-ga4gh-tutorial.git
 cd ismb-2022-ga4gh-tutorial/sessions/StarterKits/Part_1_DRS_WES
 ```
 
-### As Admin - Start services and initialize databases for DRS and WES Starter Kits
-
+Start services and initialize databases for DRS and WES Starter Kits
 ```
 docker-compose up -d
 ```
 
-Note: For this part of the tutorial we assume the data is public access 
-and there is no authorization needed. 
+### 3. Check if the docker containers are running & confirm the service info endpoints
 
-#### If a port is already in use...
+List all the running docker containers. You should see two containers, part_1_wes and part_1_drs
 
-You might see an error like this:
 ```
-ERROR: for 5_drs_1 Cannot start service drs: Ports are not available: listen tcp 0.0.0.0:5000: bind: address already in use
-```
-In this case you can check which service is using that specific port:
-```
-sudo lsof -i :<port>
-```
-You can also kill the process that is using the port (You can find the PID of the process by running the command above). 
-Make sure to not kill a vital process!
-```
-kill -9 <PID>
+docker ps
 ```
 
-### Load 1000 genomes data into DRS
-
-To check if the DRS service is up and running as expected, check if the service-info endpoint is working as expected
+Inspect **service-info** endpoint of DRS and WES containers. service-info endpoint returns the server details of the current implementation.
 
 ```
 GET http://localhost:5000/ga4gh/drs/v1/service-info
 ```
-service-info endpoint should return the server details of the current implementation.
+```
+GET http://localhost:6000/ga4gh/wes/v1/service-info
+```
 
-To load the 1000 genomes data into DRS server, run
+
+### 4. Load 1000 genomes data into DRS
 
 ```
 python3 scripts/populate-drs.py
 ```
 
-### Explore DRS endpoints
-### 1. GET /service-info
+### 5. Explore DRS Endpoints
+
+#### i. GET service-info
 
 ```
 GET http://localhost:5000/ga4gh/drs/v1/service-info
 ```
 
-### 2. GET /objects/{id}
+#### ii. GET object by id
 
 ```
 GET http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram
 ```
 
-
-
-### 3. Bulk request /objects
+#### iii. Bulk request objects
 
 ```
 POST http://localhost:5000/ga4gh/drs/v1/objects
@@ -114,31 +91,33 @@ BODY
 }
 ```
 
-### 4. OPTIONS /objects/{id}
+#### iv. OPTIONS object by id
+
+This endpoint provides the details about the any authorization required to access the object
 
 ```
 OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
 ```
-we will talk in detail about the case where the data is not publicly accessible and there is authorization involved in the next part of the tutorial.
 
-POST method is also available for the /objects/{id} endpoint. You can learn more about the specification [here](https://ga4gh.github.io/data-repository-service-schemas/preview/release/drs-1.2.0/docs/).
+You can learn more about DRS specification [here](https://ga4gh.github.io/data-repository-service-schemas/preview/release/drs-1.2.0/docs/).
 
+### 6. Explore WES Endpoints
 
-### Explore WES endpoints
-### 1. /service-info
+#### i. GET service-info
 
 ```
 GET http://localhost:6000/ga4gh/wes/v1/service-info
 ```
 
-
-### 3. List runs
+#### ii. GET runs list
 
 ```
 GET http://localhost:6000/ga4gh/wes/v1/runs
 ```
 
-### 4. Add a nextflow workflow 
+#### iii. POST a Nextflow workflow
+
+Run samtools view on drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram
 
 ```
 POST http://localhost:6000/ga4gh/wes/v1/runs
@@ -150,23 +129,21 @@ REQUEST BODY (form-data)
 workflow_type:NEXTFLOW
 workflow_type_version:21.04.0
 workflow_url:https://github.com/jb-adams/samtools-view-count-nf
-workflow_params:{"input":<drs uri>}
+workflow_params:{"input":"drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram"}
 ```
-TODO: fix wes - /runs
-TODO: fix wes - drs hostname resolution
-### 5. Monitor the workflow
-Using run id from step 4
+
+The response from this request provides the "run_id" which can be used to monitor the run.
+
+#### iv. Monitor the run
+
 ```
 GET http://localhost:6000/ga4gh/wes/v1/runs/<run id>
 ```
 
-### 6. Add a nextflow workflow - Samtools view
+It takes about 5 minutes to complete this run. Do not stop your docker containers until then.
 
+### 7. Stop and Remove all docker containers, networks, volumes and images created in step 2
 
-### 7. Monitor the workflow
-
-### Stop and Remove all the docker containers, networks, volumes, and images created by `docker-compose up`
 ```
 docker-compose down
 ```
-
