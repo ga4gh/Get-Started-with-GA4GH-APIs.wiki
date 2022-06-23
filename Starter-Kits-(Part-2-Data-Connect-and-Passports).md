@@ -92,7 +92,7 @@ http://localhost:4800/search
 HEADER: 
 content-type: application/json
 
-REQUEST BODY:
+REQUEST BODY (raw, JSON):
 {
   "query": "select sample_name , sex , population_code , population_name from one_thousand_genomes_sample where population_code=? and sex=?;",
   "parameters": [ "PUR","female" ]
@@ -108,7 +108,7 @@ http://localhost:4800/search
 HEADER: 
 Content-Type: application/json
 
-REQUEST BODY:
+REQUEST BODY (raw, JSON):
 {
   "query": "select * from one_thousand_genomes_sample where superpopulation_name = ? and population_code=?;",
   "parameters": [ "European Ancestry","FIN" ]
@@ -166,8 +166,8 @@ OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.do
 ```
 OPTIONS http://localhost:5000/ga4gh/drs/v1/objects
 
-REQUEST BODY
-{"selection": ["HG00740.1000genomes.lowcov.downsampled.cram", "HG00740.1000genomes.lowcov.downsampled.crai"]}
+REQUEST BODY (raw, JSON):
+{"selection": ["HG00740.1000genomes.lowcov.downsampled.cram", "HG03711.1000genomes.lowcov.downsampled.cram"]}
 ```
 
 ### 7. Create visas on the passport broker
@@ -186,7 +186,7 @@ POST http://localhost:4501/admin/ga4gh/passport/v1/visas
 HEADER:
 Content-Type: application/json
 
-REQUEST BODY: 
+REQUEST BODY (raw, JSON):
 {
   "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
   "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
@@ -258,7 +258,7 @@ PUT http://localhost:4501/admin/ga4gh/passport/v1/<USER_ID>
 HEADER:
 Content-Type: application/json
 
-REQUEST BODY: 
+REQUEST BODY (raw, JSON):
 {
     "id": "<USER_ID>",
     "passportVisaAssertions": [
@@ -328,7 +328,7 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 ```
 POST http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
 
-BODY
+REQUEST BODY (raw, JSON):
 { "passports": ["<passport token>"] } 
 
 ```
@@ -338,12 +338,12 @@ BODY
 ```
 POST http://localhost:5000/ga4gh/drs/v1/objects
 
-BODY
+REQUEST BODY (raw, JSON):
 {
     "selection":
     [
         "HG00740.1000genomes.lowcov.downsampled.cram",
-        "HG00740.1000genomes.lowcov.downsampled.crai"
+        "HG03711.1000genomes.lowcov.downsampled.cram"
     ],
     "passports":
     [
