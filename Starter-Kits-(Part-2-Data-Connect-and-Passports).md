@@ -253,7 +253,7 @@ You should see your account's ID in the array of user IDs.
 ### 9. Grant visas to the newly created user
 
 ```
-PUT http://localhost:4501/admin/ga4gh/passport/v1/<USER_ID>
+PUT http://localhost:4501/admin/ga4gh/passport/v1/users/<USER_ID>
 
 HEADER:
 Content-Type: application/json
