@@ -21,7 +21,25 @@ The participants will play the roles of
 
 ## Tutorial Steps
 
-### 1. Check the environment
+### 1. Instructions to Set Up Environment
+
+Follow these [instructions](https://github.com/ga4gh/ismb-2022-ga4gh-tutorial/wiki/Environment-Set-Up-Instructions) to set up your environment.
+
+Once the virtual environment "ismb-tutorial" is activated, go to "ismb-2022-ga4gh-tutorial" directory and install requirements
+
+If you have not already done so, clone the tutorial repository
+
+```
+git clone https://github.com/ga4gh/ismb-2022-ga4gh-tutorial.git
+```
+```
+cd ismb-2022-ga4gh-tutorial
+```
+```
+pip3 install -r starterkit-requirements.txt
+```
+
+### 2. Check the environment
 #### 1. Python installation
 
 Running this command should return the python version installed on your machine
@@ -38,13 +56,10 @@ Run this GET request on Postman. It will return your IP
 GET https://httpbin.org/ip
 ```
 
-### 2. Run DRS and WES Starter Kit docker containers using docker-compose
-
-If you have not already done so, clone the tutorial repository and enter the working directory for StarterKits Part 1
+### 3. Run DRS and WES Starter Kit docker containers using docker-compose
 
 ```
-git clone https://github.com/ga4gh/ismb-2022-ga4gh-tutorial.git
-cd ismb-2022-ga4gh-tutorial/sessions/StarterKits/Part_1_DRS_WES
+cd sessions/StarterKits/Part_1_DRS_WES
 ```
 
 Deploy DRS and WES Starter Kits using docker-compose
@@ -52,7 +67,7 @@ Deploy DRS and WES Starter Kits using docker-compose
 docker-compose up -d
 ```
 
-### 3. Check if the docker containers are running & confirm the service-info endpoints
+### 4. Check if the docker containers are running & confirm the service-info endpoints
 
 List all the running docker containers. You should see two containers, part_1_wes and part_1_drs
 
@@ -74,13 +89,13 @@ GET http://localhost:6000/ga4gh/wes/v1/service-info
 ```
 
 
-### 4. Load 1000 genomes data into DRS
+### 5. Load 1000 genomes data into DRS
 
 ```
 python3 scripts/populate-drs.py
 ```
 
-### 5. Explore DRS endpoints
+### 6. Explore DRS endpoints
 
 #### i. GET service-info
 
@@ -119,7 +134,7 @@ OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.d
 
 You can learn more about DRS specification [here](https://ga4gh.github.io/data-repository-service-schemas/preview/release/drs-1.2.0/docs/).
 
-### 6. Explore WES Endpoints
+### 7. Explore WES Endpoints
 
 #### i. GET service-info
 
@@ -162,7 +177,7 @@ It takes about 5 minutes to complete this run. Do not stop your docker container
 
 You can learn more about WES specification [here](https://ga4gh.github.io/workflow-execution-service-schemas/docs/).
 
-### 7. Stop and Remove all docker containers, networks, volumes, and images created in step 2
+### 8. Stop and Remove all docker containers, networks, volumes, and images created in step 2
 
 ```
 docker-compose down
