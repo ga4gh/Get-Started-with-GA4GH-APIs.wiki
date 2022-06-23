@@ -49,7 +49,7 @@ docker ps
 ```
 You can also get this information from the docker desktop application. Check the list of running docker containers in the **part_2_dataconnect_passports** stack 
 
-<img width="1009" alt="image" src="https://user-images.githubusercontent.com/89084962/175333953-976e5406-8202-4590-a266-66077ea66ef6.png">
+<img width="1009" alt="docker-desktop-list-containers" src="https://user-images.githubusercontent.com/89084962/175333953-976e5406-8202-4590-a266-66077ea66ef6.png">
 
 ### 3. Load 1000 genomes data into Data Connect
 
@@ -235,13 +235,14 @@ Repeat the process for all the other visas (one-by-one):
 
 ### 8. Register a new user account with the passport broker
 
-TODO: Add screenshots!! -> sign up button, where to find user-id, get passport token -> select visas & generate passport token button
-
 Visit the [welcome page](http://127.0.0.1:4455/welcome)
 
 Towards the bottom, under Account Management press [Sign Up](http://127.0.0.1:4455/registration) to create an account.
 
 After signing up, you should see your account information on the welcome page, under User Information. Note down the **user-id**
+<img width="1009" alt="passport-broker-user-id" src="https://user-images.githubusercontent.com/89084962/175366273-f053ca18-583b-444d-b8c2-d9923b6cedf6.png">
+
+
 
 Once the sign-up is complete, a user in the passport broker service will also be created. Confirm the new user is created:
 ```
@@ -314,5 +315,49 @@ REQUEST BODY:
 }
 ```
 
+### 10. Log back into the passport broker, select visas, and obtain the passport token
 
+Back in the [welcome page](http://127.0.0.1:4455/welcome) press [Get Passport Token](http://127.0.0.1:4455/passport). On this page, you should see your assigned visas, check all of them and press Get Passport Token.
 
+You can confirm the validity of your JWT token by visiting https://jwt.io/ and pasting the passport JWT token to examine its contents.
+
+### 11. Take this passport broker to DRS to obtain access to DRS objects
+
+#### i. Request DRS object 
+
+```
+POST http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+
+BODY
+{ "passports": ["<passport token>"] } 
+
+```
+
+#### ii. Bulk request DRS objects
+
+```
+POST http://localhost:5000/ga4gh/drs/v1/objects
+
+BODY
+{
+    "selection":
+    [
+        "HG00740.1000genomes.lowcov.downsampled.cram",
+        "HG00740.1000genomes.lowcov.downsampled.crai"
+    ],
+    "passports":
+    [
+        "<passport token>"
+    ]
+}
+```
+
+### 12. Request DRS Object without the appropriate visa
+
+Let's see what happens when the user uses a passport without the required visa to access a DRS Object.
+Create a passport token without the required visa "" for the DRS Object "HG00740.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from DRS server
+
+Error response:
+
+```
+```
