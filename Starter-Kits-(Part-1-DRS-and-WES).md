@@ -45,18 +45,22 @@ git clone https://github.com/ga4gh/ismb-2022-ga4gh-tutorial.git
 cd ismb-2022-ga4gh-tutorial/sessions/StarterKits/Part_1_DRS_WES
 ```
 
-Start services and initialize databases for DRS and WES Starter Kits
+Deploy DRS and WES Starter Kits using docker-compose
 ```
 docker-compose up -d
 ```
 
-### 3. Check if the docker containers are running & confirm the service info endpoints
+### 3. Check if the docker containers are running & confirm the service-info endpoints
 
 List all the running docker containers. You should see two containers, part_1_wes and part_1_drs
 
 ```
 docker ps
 ```
+
+You can also get this information from the docker desktop application. Check the list of running docker containers in the **part_1_drs_wes** stack 
+<img width="1009" alt="image" src="https://user-images.githubusercontent.com/89084962/175344895-f5655346-8a21-4a8e-9b59-284888e6c712.png">
+
 
 Inspect **service-info** endpoint of DRS and WES containers. The service-info endpoint returns the server details of the current implementation.
 
