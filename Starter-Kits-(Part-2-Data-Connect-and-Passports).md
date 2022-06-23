@@ -26,12 +26,13 @@ The participants will play the roles of
 
 ## Tutorial
 
+If you have not set up your environment, follow Tutorial Steps 1,2 from [Starter Kits Part 1](https://github.com/ga4gh/ismb-2022-ga4gh-tutorial/wiki/Starter-Kits-(Part-1-DRS-and-WES))
+
 ### 1. Run Data Connect and Passport Starter Kit docker containers using docker-compose
 
-If you have not already done so, clone the tutorial repository and enter the working directory for Starter Kits Part 2
+Enter the working directory for Starter Kits Part 2
 
 ```
-git clone https://github.com/ga4gh/ismb-2022-ga4gh-tutorial.git
 cd ismb-2022-ga4gh-tutorial/StarterKits/Part_2_DataConnect_Passports
 ```
 Deploy Data Connect and Passport Starter Kits using docker-compose
@@ -375,4 +376,10 @@ Error response:
     "error": "Forbidden",
     "msg": "No suitable visa found in user passport(s) for requested DRS object"
 }
+```
+
+### 13. Stop and Remove all docker containers, networks, volumes, and images created in step 1
+
+```
+docker-compose down
 ```
