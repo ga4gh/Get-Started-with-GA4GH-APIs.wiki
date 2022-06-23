@@ -356,9 +356,15 @@ REQUEST BODY (raw, JSON):
 ### 12. Request DRS Object without the appropriate visa
 
 Let's see what happens when the user uses a passport without the required visa to access a DRS Object.
-Create a passport token without the required visa "" for the DRS Object "HG00740.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from DRS server
+Create a passport token without the required visa "SouthAsianAncestry" for the DRS Object "HG03711.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from the DRS server
 
 Error response:
 
 ```
+{
+    "timestamp": "2022-06-23T19:31:22Z",
+    "status_code": 403,
+    "error": "Forbidden",
+    "msg": "No suitable visa found in user passport(s) for requested DRS object"
+}
 ```
