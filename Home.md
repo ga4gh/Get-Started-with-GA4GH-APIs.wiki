@@ -1,1 +1,1 @@
-Welcome to the ismb-2022-ga4gh-tutorial wiki!
+TODO: Add Homepage with all the session timings, slides, set up links (content from the main readme page)
