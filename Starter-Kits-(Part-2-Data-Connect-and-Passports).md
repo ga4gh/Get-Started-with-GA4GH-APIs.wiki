@@ -358,6 +358,14 @@ REQUEST BODY (raw, JSON):
 Let's see what happens when the user uses a passport without the required visa to access a DRS Object.
 Create a passport token without the required visa "SouthAsianAncestry" for the DRS Object "HG03711.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from the DRS server
 
+```
+POST http://localhost:5000/ga4gh/drs/v1/objects/HG03711.1000genomes.lowcov.downsampled.cram
+
+REQUEST BODY (raw, JSON):
+{ "passports": ["<passport token>"] } 
+
+```
+
 Error response:
 
 ```
