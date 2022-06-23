@@ -38,7 +38,7 @@ Run this GET request on Postman. It will return your IP
 GET https://httpbin.org/ip
 ```
 
-### 2. Run WES and DRS Starter Kit docker containers using docker-compose
+### 2. Run DRS and WES Starter Kit docker containers using docker-compose
 
 If you have not already done so, clone the tutorial repository and enter the working directory for StarterKits Part 1
 
