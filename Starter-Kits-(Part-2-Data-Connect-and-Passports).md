@@ -318,10 +318,11 @@ REQUEST BODY (raw, JSON):
 ### 10. Log back into the passport broker, select visas, and obtain the passport token
 
 Back in the [welcome page](http://127.0.0.1:4455/welcome) press [Get Passport Token](http://127.0.0.1:4455/passport). On this page, you should see your assigned visas, check all of them and press Get Passport Token.
+<img width="1009" alt="image" src="https://user-images.githubusercontent.com/89084962/175381003-f91f6160-6dd3-4c3f-afbb-d1f4acba771d.png">
 
 You can confirm the validity of your JWT token by visiting https://jwt.io/ and pasting the passport JWT token to examine its contents.
 
-### 11. Take this passport broker to DRS to obtain access to DRS objects
+### 11. Take this passport broker to DRS server to obtain access to DRS objects
 
 #### i. Request DRS object 
 
