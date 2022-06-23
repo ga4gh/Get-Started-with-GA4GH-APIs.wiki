@@ -1,9 +1,9 @@
 **Time:** Sunday, July 10th, 2022 @ 3:30 pm - 4:45 pm
 
 **Slides:** [link](https://docs.google.com/presentation/d/1cJe5MyI6K0sHBHNcsvbLTbgaYGzsnVLCrYiEBtD2e2c)
+## Outline
 
-In this session, participants will gain familiarity with the GA4GH Starter Kit, a suite of dockerized microservices 
-implementing various GA4GH Standard APIs. Using Docker and Docker Compose, participants will download and run DRS and 
+In this session, participants will gain familiarity with the GA4GH Starter Kits for Data Repository Service (DRS) and Workflow Execution Service (WES) standards. Using Docker and Docker Compose, participants will download and run DRS and 
 WES API instances on their local machine. They will then populate the DRS instance with references to public genomics 
 datasets, such as 1000 Genomes CRAM and CRAI files. Lastly, participants will execute containerized workflows (stored in 
 Github) using WES.
@@ -15,14 +15,26 @@ The participants will play the roles of
 
 * Researcher / Data Consumer
   * Interact with the GA4GH services to accomplish a scientific objective
-  * Search, authorize, access, analyze using the hosted services
+  * Search, authorize, access, and analyze using the hosted services
 
 ## Tutorial Steps
 
 ### 1. Check the environment
-1. Python installation (cli -> python --version)
-2. Docker Desktop and command line (run docker busybox)
-3. Postman (check -> GET google.com)
+#### 1. Python installation
+
+Running this command should return the python version installed on your machine
+```
+python --version
+```
+#### 2. Docker Desktop and command line
+```
+docker run hello-world
+```
+#### 3. Postman (check -> GET google.com)
+Run this GET request on Postman. It will return your IP
+```
+GET https://httpbin.org/ip
+```
 
 ### 2. Run WES and DRS Starter Kit docker containers using docker-compose
 
@@ -46,7 +58,7 @@ List all the running docker containers. You should see two containers, part_1_we
 docker ps
 ```
 
-Inspect **service-info** endpoint of DRS and WES containers. service-info endpoint returns the server details of the current implementation.
+Inspect **service-info** endpoint of DRS and WES containers. The service-info endpoint returns the server details of the current implementation.
 
 ```
 GET http://localhost:5000/ga4gh/drs/v1/service-info
@@ -93,7 +105,7 @@ BODY
 
 #### iv. OPTIONS object by id
 
-This endpoint provides the details about the any authorization required to access the object
+This endpoint provides the details about any authorization required to access the object
 
 ```
 OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
@@ -142,7 +154,9 @@ GET http://localhost:6000/ga4gh/wes/v1/runs/<run id>
 
 It takes about 5 minutes to complete this run. Do not stop your docker containers until then.
 
-### 7. Stop and Remove all docker containers, networks, volumes and images created in step 2
+You can learn more about WES specification [here](https://ga4gh.github.io/workflow-execution-service-schemas/docs/).
+
+### 7. Stop and Remove all docker containers, networks, volumes, and images created in step 2
 
 ```
 docker-compose down
