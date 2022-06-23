@@ -17,6 +17,8 @@ The participants will play the roles of
   * Interact with the GA4GH services to accomplish a scientific objective
   * Search, authorize, access, and analyze using the hosted services
 
+**NOTE:** We use Postman for all the HTTP requests
+
 ## Tutorial Steps
 
 ### 1. Check the environment
@@ -78,7 +80,7 @@ GET http://localhost:6000/ga4gh/wes/v1/service-info
 python3 scripts/populate-drs.py
 ```
 
-### 5. Explore DRS Endpoints
+### 5. Explore DRS endpoints
 
 #### i. GET service-info
 
