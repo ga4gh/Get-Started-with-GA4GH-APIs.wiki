@@ -9,11 +9,11 @@ datasets, such as 1000 Genomes CRAM and CRAI files. Lastly, participants will ex
 Github) using WES.
 
 The participants will play the roles of 
-* Data Provider
-  * System/Platform admin: Configure, start, and stop GA4GH Starter Kit services 
-  * Data Access Committee (DAC): Grant/revoke researcher access to datasets
+* **Data Provider**
+  * *System/Platform admin:* Configure, start, and stop GA4GH Starter Kit services 
+  * *Data Access Committee (DAC):* Grant/revoke researcher access to datasets
 
-* Researcher / Data Consumer
+* **Researcher / Data Consumer**
   * Interact with the GA4GH services to accomplish a scientific objective
   * Search, authorize, access, and analyze using the hosted services
 
