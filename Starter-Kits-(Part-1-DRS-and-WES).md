@@ -1,6 +1,6 @@
 **Time:** Sunday, July 10th, 2022 @ 3:30 pm - 4:45 pm
 
-**Slides:** [link](https://docs.google.com/presentation/d/1cJe5MyI6K0sHBHNcsvbLTbgaYGzsnVLCrYiEBtD2e2c)
+**Slides:** [link](https://docs.google.com/presentation/d/1nrR0rCpKPpKzrizdUfRcG5ijmEpwgqlT/edit?usp=sharing&ouid=116022107626925645879&rtpof=true&sd=true)
 ## Outline
 
 In this session, participants will gain familiarity with the GA4GH Starter Kits for Data Repository Service (DRS) and Workflow Execution Service (WES) standards. Using Docker and Docker Compose, participants will download and run DRS and 
