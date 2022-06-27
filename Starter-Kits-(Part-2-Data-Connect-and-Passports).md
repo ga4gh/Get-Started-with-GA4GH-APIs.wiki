@@ -255,7 +255,7 @@ Repeat the process for all the other visas (one-by-one):
 ### 8. Register a new user account with the passport broker
 
 Visit the [welcome page](http://127.0.0.1:4455/welcome)
-
+***
 #### Potential Error: "127.0.0.1 redirected you too many times..."
 
 The front-end service requires cookies. Please make sure cookies are enabled in your browser of choice.
@@ -268,7 +268,7 @@ docker container prune
 ```
 2. Clear your cookies and cache in your browser.
 3. Then start the docker service again.
-
+***
 Towards the bottom, under Account Management press [Sign Up](http://127.0.0.1:4455/registration) to create an account.
 
 After signing up, you should see your account information on the welcome page, under User Information. Note down the **user-id**
