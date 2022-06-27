@@ -66,7 +66,6 @@ Deploy DRS and WES Starter Kits using docker-compose
 ```
 docker-compose up -d
 ```
-
 #### If a port is already in use...
 
 You might see an error like this:
