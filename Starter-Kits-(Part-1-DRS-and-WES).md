@@ -67,6 +67,22 @@ Deploy DRS and WES Starter Kits using docker-compose
 docker-compose up -d
 ```
 
+#### If a port is already in use...
+
+You might see an error like this:
+```
+ERROR: for 5_drs_1 Cannot start service drs: Ports are not available: listen tcp 0.0.0.0:5000: bind: address already in use
+```
+In this case you can check which service is using that specific port:
+```
+sudo lsof -i :<port>
+```
+You can also kill the process that is using the port (You can find the PID of the process by running the command above). 
+Make sure to not kill a vital process!
+```
+kill -9 <PID>
+```
+
 ### 4. Check if the docker containers are running & confirm the service-info endpoints
 
 List all the running docker containers. You should see two containers, part_1_wes and part_1_drs
