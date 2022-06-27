@@ -1,3 +1,5 @@
+
+***
 **Time:** Sunday, July 10th, 2022 @ 5 pm - 6 pm
 
 **Slides:** [link](https://docs.google.com/presentation/d/1nrR0rCpKPpKzrizdUfRcG5ijmEpwgqlT/edit#slide=id.g135c1eb0a82_0_732)
@@ -40,6 +42,7 @@ Deploy Data Connect and Passport Starter Kits using docker-compose
 ```
 docker-compose up -d
 ```
+***
 #### Potential Error: If a port is already in use...
 
 You might see an error like this:
@@ -55,7 +58,7 @@ Make sure to not kill a vital process!
 ```
 kill -9 <PID>
 ```
-
+***
 ### 2. Check if the docker containers are running
 
 List all the running docker containers 
