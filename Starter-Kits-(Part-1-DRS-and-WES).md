@@ -52,9 +52,15 @@ docker run hello-world
 ```
 #### 3. Postman (check -> GET google.com)
 Run this GET request on Postman. It will return your IP
-```
-GET https://httpbin.org/ip
-```
+
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> https://httpbin.org/ip
+> ```
 
 ### 3. Run DRS and WES Starter Kit docker containers using docker-compose
 
@@ -96,13 +102,23 @@ You can also get this information from the docker desktop application. Check the
 
 Inspect **service-info** endpoint of DRS and WES containers. The service-info endpoint returns the server details of the current implementation.
 
-```
-GET http://localhost:5000/ga4gh/drs/v1/service-info
-```
-```
-GET http://localhost:6000/ga4gh/wes/v1/service-info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/service-info
+> ```
 
+> **HTTP Method:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:6000/ga4gh/wes/v1/service-info
+> ```
 
 ### 5. Load 1000 genomes data into DRS
 
@@ -114,38 +130,59 @@ python3 scripts/populate-drs.py
 
 #### i. GET service-info
 
-```
-GET http://localhost:5000/ga4gh/drs/v1/service-info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/service-info
+> ```
 
 #### ii. GET object by id
 
-```
-GET http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram
+> ```
 
 #### iii. Bulk request objects
 
-```
-POST http://localhost:5000/ga4gh/drs/v1/objects
-
-REQUEST BODY (raw, JSON):
-{
-    "selection":
-        [
-            "HG00449.1000genomes.highcov.downsampled.cram",
-            "HG00449.1000genomes.highcov.downsampled.crai"
-        ]
-}
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>     "selection":
+>         [
+>             "HG00449.1000genomes.highcov.downsampled.cram",
+>             "HG00449.1000genomes.highcov.downsampled.crai"
+>         ]
+> }
+> ```
 
 #### iv. OPTIONS object by id
 
 This endpoint provides the details about any authorization required to access the object
 
-```
-OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
-```
+> **HTTP METHOD:**
+> ```
+> OPTIONS
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
+> ```
 
 You can learn more about DRS specification [here](https://ga4gh.github.io/data-repository-service-schemas/preview/release/drs-1.2.0/docs/).
 
@@ -153,42 +190,64 @@ You can learn more about DRS specification [here](https://ga4gh.github.io/data-r
 
 #### i. GET service-info
 
-```
-GET http://localhost:6000/ga4gh/wes/v1/service-info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:6000/ga4gh/wes/v1/service-info
+> ```
 
 #### ii. GET runs list
 
-```
-GET http://localhost:6000/ga4gh/wes/v1/runs
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:6000/ga4gh/wes/v1/runs
+> ```
 
 #### iii. POST a Nextflow workflow
 
 Run samtools view on drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram
 
-```
-POST http://localhost:6000/ga4gh/wes/v1/runs
-
-REQUEST HEADER: 
-Content-Type: multipart/form-data
-
-REQUEST BODY (form-data):
-workflow_type:NEXTFLOW
-workflow_type_version:21.04.0
-workflow_url:https://github.com/jb-adams/samtools-view-count-nf
-workflow_params:{"input":"drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram"}
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:6000/ga4gh/wes/v1/runs
+> ```
+> **REQUEST HEADER:** 
+> ```
+> Content-Type:multipart/form-data
+> ```
+> **REQUEST BODY (form-data):**
+> ```
+> workflow_type:NEXTFLOW
+> workflow_type_version:21.04.0
+> workflow_url:https://github.com/jb-adams/samtools-view-count-nf
+> workflow_params:{"input":"drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram"}
+> ```
 
 The response from this request provides the "run_id" which can be used to monitor the run.
 
 #### iv. Monitor the run
 
-```
-GET http://localhost:6000/ga4gh/wes/v1/runs/<run id>
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:6000/ga4gh/wes/v1/runs/<run id>
+> ```
 
-It takes about 5 minutes to complete this run. Do not stop your docker containers until then.
+It takes about 20 minutes to complete this run. Do not stop your docker containers until then.
 
 You can learn more about WES specification [here](https://ga4gh.github.io/workflow-execution-service-schemas/docs/).
 
