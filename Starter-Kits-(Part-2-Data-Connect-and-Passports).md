@@ -1,5 +1,3 @@
-
-***
 **Time:** Sunday, July 10th, 2022 @ 5 pm - 6 pm
 
 **Slides:** [link](https://docs.google.com/presentation/d/1nrR0rCpKPpKzrizdUfRcG5ijmEpwgqlT/edit#slide=id.g135c1eb0a82_0_732)
@@ -78,61 +76,93 @@ The Data Connect Starter Kit comes loaded with two default datasets - phenopacke
 
 #### i. GET service-info
 
-```
-GET http://localhost:4800/service-info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/service-info
+> ```
 
 #### ii. GET tables list
 
-```
-GET http://localhost:4800/tables
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/tables
+> ```
 
 #### iii. GET table info for a specified table
 
-```
-GET http://localhost:4800/table/one_thousand_genomes_sample/info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/table/one_thousand_genomes_sample/info
+> ```
 
 #### iv. GET table data for a specified table
 
-```
-GET http://localhost:4800/table/one_thousand_genomes_sample/data
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/table/one_thousand_genomes_sample/data
+> ```
 
 #### v. Search for data satisfying specific conditions
 
 ##### Search for samples with population_code = "PUR" and sex = "female"
 
-```
-POST: 
-http://localhost:4800/search
-
-HEADER: 
-content-type: application/json
-
-REQUEST BODY (raw, JSON):
-{
-  "query": "select sample_name , sex , population_code , population_name from one_thousand_genomes_sample where population_code=? and sex=?;",
-  "parameters": [ "PUR","female" ]
-}
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/search
+> ```
+> **REQUEST HEADER:**
+> ```
+> content-type:application/json
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "query": "select sample_name , sex , population_code , population_name from one_thousand_genomes_sample where population_code=? and sex=?;",
+>   "parameters": [ "PUR","female" ]
+> }
+> ```
 
 ##### Search for samples with superpopulation_name = "European Ancestry" and population_code = "FIN"
 
-```
-POST: 
-http://localhost:4800/search
-
-HEADER: 
-Content-Type: application/json
-
-REQUEST BODY (raw, JSON):
-{
-  "query": "select * from one_thousand_genomes_sample where superpopulation_name = ? and population_code=?;",
-  "parameters": [ "European Ancestry","FIN" ]
-} 
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4800/search
+> ```
+> **REQUEST HEADER:**
+> ```
+> Content-Type:application/json
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "query": "select * from one_thousand_genomes_sample where superpopulation_name = ? and population_code=?;",
+>   "parameters": [ "European Ancestry","FIN" ]
+> } 
+> ```
 
 #### vi. Convert DRS Object URI to HTTP URL
 
@@ -159,98 +189,134 @@ python3 scripts/populate-drs.py
 #### i. Get DRS Object
 Since, DRS data in this Part 2 of the tutorial is access controlled using Passports, when we try to request the DRS object, we receive an "Unauthorized" error
 
-```
-GET http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> ```
 
-Error response:
-
-```
-{
-"timestamp": "2022-06-08T21:53:08Z",
-"status_code": 401,
-"error": "Unauthorized",
-"msg": "Request for controlled data is missing user passport(s)"
-}
-```
+> **ERROR RESPONSE:**
+> ```
+> {
+> "timestamp": "2022-06-08T21:53:08Z",
+> "status_code": 401,
+> "error": "Unauthorized",
+> "msg": "Request for controlled data is missing user passport(s)"
+> }
+> ```
 
 #### ii. Get the passport broker and visa details from the DRS server for the specified DRS object id
 
-```
-OPTIONS http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
-```
+> **HTTP METHOD:**
+> ```
+> OPTIONS
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> ```
 
 #### iii. Get the passport broker and visa details from the DRS server for an array of DRS object ids
 
-```
-OPTIONS http://localhost:5000/ga4gh/drs/v1/objects
-
-REQUEST BODY (raw, JSON):
-{"selection": ["HG00740.1000genomes.lowcov.downsampled.cram", "HG03711.1000genomes.lowcov.downsampled.cram"]}
-```
+> **HTTP METHOD:**
+> ```
+> OPTIONS
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {"selection": ["HG00740.1000genomes.lowcov.downsampled.cram", "HG03711.1000genomes.lowcov.downsampled.cram"]}
+> ```
 
 ### 7. Create visas on the passport broker
 
 #### i. Confirm the Passport Broker is working
 
-```
-GET http://localhost:4500/ga4gh/passport/v1/service-info
-```
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4500/ga4gh/passport/v1/service-info
+> ```
 
 #### ii. Create Visas
 
-```
-POST http://localhost:4501/admin/ga4gh/passport/v1/visas
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4501/admin/ga4gh/passport/v1/visas
+> ```
+> **REQUEST HEADER:**
+> ```
+> Content-Type:application/json
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
+>   "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
+>   "visaIssuer": "https://federatedgenomics.org/",
+>   "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry",
+>   "visaSecret": "29CD6DFBB2684BAEACED3B1C6A7F4"
+> }
+> ```
 
-HEADER:
-Content-Type: application/json
-
-REQUEST BODY (raw, JSON):
-{
-  "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
-  "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
-  "visaIssuer": "https://federatedgenomics.org/",
-  "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry",
-  "visaSecret": "29CD6DFBB2684BAEACED3B1C6A7F4"
-}
-```
 Repeat the process for all the other visas (one-by-one):
-```
-{
-  "id": "3af0e101-cd51-4fe4-aa8c-29a69be48fe0",
-  "visaName": "1000GenomesIndividualsWithEuropeanAncestry",
-  "visaIssuer": "https://federatedgenomics.org/",
-  "visaDescription": "Controls access to genomic data obtained from individuals with European ancestry",
-  "visaSecret": "47B42DF32976DFDBD6EC4D9ED2593"
-}
-```
-```
-{
-  "id": "e38f656e-3146-4b06-92f2-6edea44f0cd1",
-  "visaName": "1000GenomesIndividualsWithAfricanAncestry",
-  "visaIssuer": "https://federatedgenomics.org/",
-  "visaDescription": "Controls access to genomic data obtained from individuals with African ancestry",
-  "visaSecret": "582A164E2C5DA377F3E3F76158CE6"
-}
-```
-```
-{
-  "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
-  "visaName": "1000GenomesIndividualsWithAmericanAncestry",
-  "visaIssuer": "https://federatedgenomics.org/",
-  "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
-  "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
-}
-```
-```
-{
-  "id": "55cb5d06-bbf3-428b-a822-3565557518ba",
-  "visaName": "1000GenomesIndividualsWithSouthAsianAncestry",
-  "visaIssuer": "https://federatedgenomics.org/",
-  "visaDescription": "Controls access to genomic data obtained from individuals with South Asian ancestry",
-  "visaSecret": "9474C832599DC95F949DB3CAE443E"
-}
-```
+
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "id": "3af0e101-cd51-4fe4-aa8c-29a69be48fe0",
+>   "visaName": "1000GenomesIndividualsWithEuropeanAncestry",
+>   "visaIssuer": "https://federatedgenomics.org/",
+>   "visaDescription": "Controls access to genomic data obtained from individuals with European ancestry",
+>   "visaSecret": "47B42DF32976DFDBD6EC4D9ED2593"
+> }
+> ```
+
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "id": "e38f656e-3146-4b06-92f2-6edea44f0cd1",
+>   "visaName": "1000GenomesIndividualsWithAfricanAncestry",
+>   "visaIssuer": "https://federatedgenomics.org/",
+>   "visaDescription": "Controls access to genomic data obtained from individuals with African ancestry",
+>   "visaSecret": "582A164E2C5DA377F3E3F76158CE6"
+> }
+> ```
+
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
+>   "visaName": "1000GenomesIndividualsWithAmericanAncestry",
+>   "visaIssuer": "https://federatedgenomics.org/",
+>   "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
+>   "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
+> }
+> ```
+
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>   "id": "55cb5d06-bbf3-428b-a822-3565557518ba",
+>   "visaName": "1000GenomesIndividualsWithSouthAsianAncestry",
+>   "visaIssuer": "https://federatedgenomics.org/",
+>   "visaDescription": "Controls access to genomic data obtained from individuals with South Asian ancestry",
+>   "visaSecret": "9474C832599DC95F949DB3CAE443E"
+> }
+> ```
 
 ### 8. Register a new user account with the passport broker
 
@@ -274,78 +340,90 @@ Towards the bottom, under Account Management press [Sign Up](http://127.0.0.1:44
 After signing up, you should see your account information on the welcome page, under User Information. Note down the **user-id**
 <img width="1009" alt="passport-broker-user-id" src="https://user-images.githubusercontent.com/89084962/175366273-f053ca18-583b-444d-b8c2-d9923b6cedf6.png">
 
-
-
 Once the sign-up is complete, a user in the passport broker service will also be created. Confirm the new user is created:
-```
-GET http://localhost:4501/admin/ga4gh/passport/v1/users
-```
+
+> **HTTP METHOD:**
+> ```
+> GET
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4501/admin/ga4gh/passport/v1/users
+> ```
+
 You should see your account's ID in the array of user IDs.
 
 ### 9. Grant visas to the newly created user
 
-```
-PUT http://localhost:4501/admin/ga4gh/passport/v1/users/<USER_ID>
-
-HEADER:
-Content-Type: application/json
-
-REQUEST BODY (raw, JSON):
-{
-    "id": "<USER_ID>",
-    "passportVisaAssertions": [
-        {
-            "status": "active",
-            "passportVisa": {
-                "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
-                "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
-                "visaIssuer": "https://federatedgenomics.org/",
-                "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry"
-            }
-        },
-        {
-            "status": "active",
-            "passportVisa": {
-                "id": "3af0e101-cd51-4fe4-aa8c-29a69be48fe0",
-                "visaName": "1000GenomesIndividualsWithEuropeanAncestry",
-                "visaIssuer": "https://federatedgenomics.org/",
-                "visaDescription": "Controls access to genomic data obtained from individuals with European ancestry",
-                "visaSecret": "47B42DF32976DFDBD6EC4D9ED2593"
-            }
-        },
-        {
-            "status": "active",
-            "passportVisa": {
-                "id": "e38f656e-3146-4b06-92f2-6edea44f0cd1",
-                "visaName": "1000GenomesIndividualsWithAfricanAncestry",
-                "visaIssuer": "https://federatedgenomics.org/",
-                "visaDescription": "Controls access to genomic data obtained from individuals with African ancestry",
-                "visaSecret": "582A164E2C5DA377F3E3F76158CE6"
-            }
-        },
-        {
-            "status": "active",
-            "passportVisa": {
-                "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
-                "visaName": "1000GenomesIndividualsWithAmericanAncestry",
-                "visaIssuer": "https://federatedgenomics.org/",
-                "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
-                "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
-            }
-        },
-        {
-            "status": "active",
-            "passportVisa": {
-                "id": "55cb5d06-bbf3-428b-a822-3565557518ba",
-                "visaName": "1000GenomesIndividualsWithSouthAsianAncestry",
-                "visaIssuer": "https://federatedgenomics.org/",
-                "visaDescription": "Controls access to genomic data obtained from individuals with South Asian ancestry",
-                "visaSecret": "9474C832599DC95F949DB3CAE443E"
-            }
-        }
-    ]
-}
-```
+> **HTTP METHOD:**
+> ```
+> PUT
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4501/admin/ga4gh/passport/v1/users/<USER_ID>
+> ```
+> **REQUEST HEADER:**
+> ```
+> Content-Type:application/json
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>     "id": "<USER_ID>",
+>     "passportVisaAssertions": [
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
+>                 "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry"
+>             }
+>         },
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "3af0e101-cd51-4fe4-aa8c-29a69be48fe0",
+>                 "visaName": "1000GenomesIndividualsWithEuropeanAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with European ancestry",
+>                 "visaSecret": "47B42DF32976DFDBD6EC4D9ED2593"
+>             }
+>         },
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "e38f656e-3146-4b06-92f2-6edea44f0cd1",
+>                 "visaName": "1000GenomesIndividualsWithAfricanAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with African ancestry",
+>                 "visaSecret": "582A164E2C5DA377F3E3F76158CE6"
+>             }
+>         },
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
+>                 "visaName": "1000GenomesIndividualsWithAmericanAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
+>                 "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
+>             }
+>         },
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "55cb5d06-bbf3-428b-a822-3565557518ba",
+>                 "visaName": "1000GenomesIndividualsWithSouthAsianAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with South Asian ancestry",
+>                 "visaSecret": "9474C832599DC95F949DB3CAE443E"
+>             }
+>         }
+>     ]
+> }
+> ```
 
 ### 10. Log back into the passport broker, select visas, and obtain the passport token
 
@@ -358,56 +436,71 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 
 #### i. Request DRS object 
 
-```
-POST http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
-
-REQUEST BODY (raw, JSON):
-{ "passports": ["<passport token>"] } 
-
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> { "passports": ["<passport token>"] } 
+> ```
 
 #### ii. Bulk request DRS objects
 
-```
-POST http://localhost:5000/ga4gh/drs/v1/objects
-
-REQUEST BODY (raw, JSON):
-{
-    "selection":
-    [
-        "HG00740.1000genomes.lowcov.downsampled.cram",
-        "HG03711.1000genomes.lowcov.downsampled.cram"
-    ],
-    "passports":
-    [
-        "<passport token>"
-    ]
-}
-```
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>     "selection":
+>     [
+>         "HG00740.1000genomes.lowcov.downsampled.cram",
+>         "HG03711.1000genomes.lowcov.downsampled.cram"
+>     ],
+>     "passports":
+>     [
+>         "<passport token>"
+>     ]
+> }
+> ```
 
 ### 12. Request DRS Object without the appropriate visa
 
 Let's see what happens when the user uses a passport without the required visa to access a DRS Object.
 Create a passport token without the required visa "SouthAsianAncestry" for the DRS Object "HG03711.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from the DRS server
 
-```
-POST http://localhost:5000/ga4gh/drs/v1/objects/HG03711.1000genomes.lowcov.downsampled.cram
+> **HTTP METHOD:**
+> ```
+> POST
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:5000/ga4gh/drs/v1/objects/HG03711.1000genomes.lowcov.downsampled.cram
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> { "passports": ["<passport token>"] } 
+> ```
 
-REQUEST BODY (raw, JSON):
-{ "passports": ["<passport token>"] } 
-
-```
-
-Error response:
-
-```
-{
-    "timestamp": "2022-06-23T19:31:22Z",
-    "status_code": 403,
-    "error": "Forbidden",
-    "msg": "No suitable visa found in user passport(s) for requested DRS object"
-}
-```
+> **ERROR RESPONSE:**
+> ```
+> {
+>     "timestamp": "2022-06-23T19:31:22Z",
+>     "status_code": 403,
+>     "error": "Forbidden",
+>     "msg": "No suitable visa found in user passport(s) for requested DRS object"
+> }
+> ```
 
 ### 13. Stop and Remove all docker containers, networks, volumes, and images created in step 1
 
