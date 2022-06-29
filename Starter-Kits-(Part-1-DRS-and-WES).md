@@ -212,7 +212,7 @@ You can learn more about DRS specification [here](https://ga4gh.github.io/data-r
 
 #### iii. POST a Nextflow workflow
 
-Run samtools view on drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram
+Run samtools head on drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram
 
 > **HTTP METHOD:**
 > ```
@@ -230,7 +230,7 @@ Run samtools view on drs://localhost:5000/HG00445.1000genomes.highcov.downsample
 > ```
 > workflow_type:NEXTFLOW
 > workflow_type_version:21.04.0
-> workflow_url:https://github.com/jb-adams/samtools-view-count-nf
+> workflow_url:https://github.com/yash-puligundla/samtools-head-nf
 > workflow_params:{"input":"drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram"}
 > ```
 
