@@ -123,7 +123,7 @@ Inspect **service-info** endpoint of DRS and WES containers. The service-info en
 ### 5. Load 1000 genomes data into DRS
 
 ```
-python3 scripts/populate-drs.py
+python3 resources/drs/db-scripts/populate-drs.py
 ```
 
 ### 6. Explore DRS endpoints
