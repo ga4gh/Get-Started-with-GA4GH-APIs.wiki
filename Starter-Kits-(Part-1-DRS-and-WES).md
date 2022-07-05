@@ -23,7 +23,7 @@ The participants will play the roles of
 
 ### 1. Instructions to Set Up Environment
 
-Follow these [instructions](https://github.com/ga4gh/ismb-2022-ga4gh-tutorial/wiki/Environment-Set-Up-Instructions) to set up your environment.
+Follow these [instructions](https://docs.google.com/document/d/1n3UjQ1m0B1fG3LHFDPXx1OUw2uMzms5uANK76cngDyc/edit?usp=sharing) document to set up your environment for this tutorial.) to set up your environment.
 
 Once the virtual environment "ismb-tutorial" is activated, go to "ismb-2022-ga4gh-tutorial" directory and install requirements
 
