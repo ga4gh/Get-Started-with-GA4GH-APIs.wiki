@@ -177,11 +177,11 @@ http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsample
 ### 5. Add the broker and visa information to the DRS server and load 1000 genomes data into DRS
 
 ```
-python3 scripts/add-known-visas-to-drs.py
+python3 resources/drs/db-scripts/add-known-visas-to-drs.py
 ```
 
 ```
-python3 scripts/populate-drs.py
+python3 resources/drs/db-scripts/populate-drs.py
 ```
 
 ### 6. Attempt to access DRS Object from Step 4 (vi)
