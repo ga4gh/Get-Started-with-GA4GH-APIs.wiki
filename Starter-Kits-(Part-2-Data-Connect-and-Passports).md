@@ -33,7 +33,7 @@ If you have not set up your environment, follow Tutorial Steps 1,2 from [Starter
 Enter the working directory for Starter Kits Part 2
 
 ```
-cd ismb-2022-ga4gh-tutorial/StarterKits/Part_2_DataConnect_Passports
+cd ismb-2022-ga4gh-tutorial/starterkits/part_2_dataconnect_passports
 ```
 Deploy Data Connect and Passport Starter Kits using docker-compose
 
