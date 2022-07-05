@@ -25,7 +25,7 @@ The participants will play the roles of
 
 Follow these [instructions](https://docs.google.com/document/d/1n3UjQ1m0B1fG3LHFDPXx1OUw2uMzms5uANK76cngDyc/edit?usp=sharing) document to set up your environment for this tutorial.) to set up your environment.
 
-Once the virtual environment "ismb-tutorial" is activated, go to "ismb-2022-ga4gh-tutorial" directory and install requirements
+Once the virtual environment "venvs/myismb" is activated, go to "ismb-2022-ga4gh-tutorial" directory and install the requirements
 
 If you have not already done so, clone the tutorial repository
 
