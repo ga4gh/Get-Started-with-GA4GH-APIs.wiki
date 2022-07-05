@@ -65,7 +65,7 @@ Run this GET request on Postman. It will return your IP
 ### 3. Run DRS and WES Starter Kit docker containers using docker-compose
 
 ```
-cd sessions/StarterKits/Part_1_DRS_WES
+cd sessions/starterkits/part_1_drs_wes
 ```
 
 Deploy DRS and WES Starter Kits using docker-compose
