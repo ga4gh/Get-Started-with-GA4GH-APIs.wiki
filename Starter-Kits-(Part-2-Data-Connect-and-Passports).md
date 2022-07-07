@@ -104,7 +104,7 @@ Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4
 > http://localhost:4800/tables
 > ```
 
-#### iii. GET table info for a specified table
+#### iii. GET table info for a specific table
 
 > **HTTP METHOD:**
 > ```
@@ -115,7 +115,7 @@ Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4
 > http://localhost:4800/table/one_thousand_genomes_sample/info
 > ```
 
-#### iv. GET table data for a specified table
+#### iv. GET table data for a specific table
 
 > **HTTP METHOD:**
 > ```
