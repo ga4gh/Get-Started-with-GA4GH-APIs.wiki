@@ -35,6 +35,12 @@ Enter the working directory for Starter Kits Part 2
 ```
 cd ismb-2022-ga4gh-tutorial/starterkits/part_2_dataconnect_passports
 ```
+
+Delete any databases and temporary files from previous runs
+```
+./refresh.sh
+```
+
 Deploy Data Connect and Passport Starter Kits using docker-compose
 
 ```
