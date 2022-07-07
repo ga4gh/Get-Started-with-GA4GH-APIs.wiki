@@ -154,7 +154,7 @@ Find the detailed GA4GH DRS Specification [here](https://github.com/ga4gh/data-r
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram
+> http://localhost:5000/ga4gh/drs/v1/objects/8e18bfb64168994489bc9e7fda0acd4f
 > ```
 
 #### iii. Bulk request objects
@@ -172,8 +172,8 @@ Find the detailed GA4GH DRS Specification [here](https://github.com/ga4gh/data-r
 > {
 >     "selection":
 >         [
->             "HG00449.1000genomes.highcov.downsampled.cram",
->             "HG00449.1000genomes.highcov.downsampled.crai"
+>             "8e18bfb64168994489bc9e7fda0acd4f",
+>             "ba094cae0da59f27ea82a8a802be34cd"
 >         ]
 > }
 > ```
@@ -188,7 +188,7 @@ This endpoint provides the details about any authorization required to access th
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
+> http://localhost:5000/ga4gh/drs/v1/objects/8e18bfb64168994489bc9e7fda0acd4f
 > ```
 
 ### 7. Explore WES Endpoints
@@ -219,7 +219,7 @@ Find the detailed GA4GH WES Specification [here](https://github.com/ga4gh/workfl
 
 #### iii. POST a Nextflow workflow
 
-Run samtools head on drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram
+Run samtools head on drs://localhost:5000/8e18bfb64168994489bc9e7fda0acd4f
 
 > **HTTP METHOD:**
 > ```
@@ -238,7 +238,7 @@ Run samtools head on drs://localhost:5000/HG00445.1000genomes.highcov.downsample
 > workflow_type:NEXTFLOW
 > workflow_type_version:21.04.0
 > workflow_url:https://github.com/yash-puligundla/samtools-head-nf
-> workflow_params:{"input":"drs://localhost:5000/HG00445.1000genomes.highcov.downsampled.cram"}
+> workflow_params:{"input":"drs://localhost:5000/8e18bfb64168994489bc9e7fda0acd4f"}
 > ```
 
 The response from this request provides the "run_id" which can be used to monitor the run.
