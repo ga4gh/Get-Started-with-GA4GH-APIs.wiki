@@ -145,32 +145,12 @@ Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4
 > **REQUEST BODY (raw, JSON):**
 > ```
 > {
->   "query": "select sample_name , sex , population_code , population_name from one_thousand_genomes_sample where population_code=? and sex=?;",
->   "parameters": [ "PUR","female" ]
+>   "query": "select sample_name , sex , population_code , population_name from one_thousand_genomes_sample where population_code=?;",
+>   "parameters": [ "PUR" ]
 > }
 > ```
 
-##### Search for samples with superpopulation_name = "European Ancestry" and population_code = "FIN"
-
-> **HTTP METHOD:**
-> ```
-> POST
-> ```
-> **REQUEST URL:**
-> ```
-> http://localhost:4800/search
-> ```
-> **REQUEST HEADER:**
-> ```
-> Content-Type:application/json
-> ```
-> **REQUEST BODY (raw, JSON):**
-> ```
-> {
->   "query": "select * from one_thousand_genomes_sample where superpopulation_name = ? and population_code=?;",
->   "parameters": [ "European Ancestry","FIN" ]
-> } 
-> ```
+#### v. Can you formulate a query to retrieve the `cram_drs_uri` and `crai_drs_uri` fields from one_thousand_genomes_sample table where population_code="PUR" and sex="female"?
 
 #### vi. Convert DRS Object URI to HTTP URL
 
