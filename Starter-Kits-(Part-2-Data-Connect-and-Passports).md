@@ -183,7 +183,7 @@ Since, DRS data in this Part 2 of the tutorial is access controlled using Passpo
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> http://localhost:5000/ga4gh/drs/v1/objects/28ffe6386b78fffb7cd0a7b2d0a79846
 > ```
 
 > **ERROR RESPONSE:**
@@ -204,7 +204,7 @@ Since, DRS data in this Part 2 of the tutorial is access controlled using Passpo
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> http://localhost:5000/ga4gh/drs/v1/objects/28ffe6386b78fffb7cd0a7b2d0a79846
 > ```
 
 #### iii. Get the passport broker and visa details from the DRS server for an array of DRS object ids
@@ -219,7 +219,7 @@ Since, DRS data in this Part 2 of the tutorial is access controlled using Passpo
 > ```
 > **REQUEST BODY (raw, JSON):**
 > ```
-> {"selection": ["HG00740.1000genomes.lowcov.downsampled.cram", "HG03711.1000genomes.lowcov.downsampled.cram"]}
+> {"selection": ["28ffe6386b78fffb7cd0a7b2d0a79846", "20d0bc8c7790bffb83c4400f0c615c52"]}
 > ```
 
 ### 7. Create visas on the passport broker
@@ -432,7 +432,7 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+> http://localhost:5000/ga4gh/drs/v1/objects/28ffe6386b78fffb7cd0a7b2d0a79846
 > ```
 > **REQUEST BODY (raw, JSON):**
 > ```
@@ -454,8 +454,8 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 > {
 >     "selection":
 >     [
->         "HG00740.1000genomes.lowcov.downsampled.cram",
->         "HG03711.1000genomes.lowcov.downsampled.cram"
+>         "28ffe6386b78fffb7cd0a7b2d0a79846",
+>         "20d0bc8c7790bffb83c4400f0c615c52"
 >     ],
 >     "passports":
 >     [
