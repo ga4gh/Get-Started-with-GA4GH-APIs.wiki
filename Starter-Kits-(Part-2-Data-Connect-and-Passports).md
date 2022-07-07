@@ -74,6 +74,8 @@ The Data Connect Starter Kit comes loaded with two default datasets - phenopacke
 
 ### 4. Explore Data Connect endpoints
 
+Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4gh-discovery/data-connect).
+
 #### i. GET service-info
 
 > **HTTP METHOD:**
@@ -235,6 +237,8 @@ Since, DRS data in this Part 2 of the tutorial is access controlled using Passpo
 > ```
 
 ### 7. Create visas on the passport broker
+
+Find the detailed GA4GH Passports Specification [here](https://github.com/ga4gh-duri/ga4gh-duri.github.io/blob/master/researcher_ids/ga4gh_passport_v1.md).
 
 #### i. Confirm the Passport Broker is working
 
