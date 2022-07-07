@@ -68,6 +68,11 @@ Run this GET request on Postman. It will return your IP
 cd sessions/starterkits/part_1_drs_wes
 ```
 
+Delete any databases and temporary files from previous runs
+```
+./refresh.sh
+```
+
 Deploy DRS and WES Starter Kits using docker-compose
 ```
 docker-compose up -d
