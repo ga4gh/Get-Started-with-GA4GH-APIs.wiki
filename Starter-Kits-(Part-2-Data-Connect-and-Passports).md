@@ -150,7 +150,7 @@ Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4
 > }
 > ```
 
-#### v. Can you formulate a query to retrieve the `cram_drs_uri` and `crai_drs_uri` fields from one_thousand_genomes_sample table where population_code="PUR" and sex="female"?
+#### v. Practice - Can you formulate a query to retrieve the `cram_drs_uri` and `crai_drs_uri` fields from one_thousand_genomes_sample table where population_code="PUR" and sex="female"?
 
 #### vi. Convert DRS Object URI to HTTP URL
 
@@ -458,10 +458,10 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 > }
 > ```
 
-### 12. Request DRS Object without the appropriate visa
+### 12. Practice - Request DRS Object without the appropriate visa
 
 Let's see what happens when the user uses a passport without the required visa to access a DRS Object.
-Create a passport token without the required visa "SouthAsianAncestry" for the DRS Object "HG03711.1000genomes.lowcov.downsampled.cram". Use this token to request the DRS object. You will get an error response from the DRS server
+Create a passport token without the required visa "SouthAsianAncestry" for the DRS Object "fc24456d15227c7c08bef8131cfaa872". Use this token to request the DRS object. You will get an error response from the DRS server
 
 > **HTTP METHOD:**
 > ```
@@ -469,7 +469,7 @@ Create a passport token without the required visa "SouthAsianAncestry" for the D
 > ```
 > **REQUEST URL:**
 > ```
-> http://localhost:5000/ga4gh/drs/v1/objects/HG03711.1000genomes.lowcov.downsampled.cram
+> http://localhost:5000/ga4gh/drs/v1/objects/fc24456d15227c7c08bef8131cfaa872
 > ```
 > **REQUEST BODY (raw, JSON):**
 > ```
