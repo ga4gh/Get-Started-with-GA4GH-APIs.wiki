@@ -128,6 +128,8 @@ python3 resources/drs/db-scripts/populate-drs.py
 
 ### 6. Explore DRS endpoints
 
+Find the detailed DRS Specification [here](https://github.com/ga4gh/data-repository-service-schemas)
+
 #### i. GET service-info
 
 > **HTTP METHOD:**
@@ -184,9 +186,9 @@ This endpoint provides the details about any authorization required to access th
 > http://localhost:5000/ga4gh/drs/v1/objects/HG00449.1000genomes.highcov.downsampled.cram 
 > ```
 
-You can learn more about DRS specification [here](https://ga4gh.github.io/data-repository-service-schemas/preview/release/drs-1.2.0/docs/).
-
 ### 7. Explore WES Endpoints
+
+Find the detailed WES Specification [here](https://github.com/ga4gh/workflow-execution-service-schemas)
 
 #### i. GET service-info
 
@@ -248,8 +250,6 @@ The response from this request provides the "run_id" which can be used to monito
 > ```
 
 It takes about 20 minutes to complete this run. Do not stop your docker containers until then.
-
-You can learn more about WES specification [here](https://ga4gh.github.io/workflow-execution-service-schemas/docs/).
 
 ### 8. Stop and Remove all docker containers, networks, volumes, and images created in step 2
 
