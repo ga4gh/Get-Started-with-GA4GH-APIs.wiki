@@ -314,16 +314,10 @@ Visit the [welcome page](http://127.0.0.1:4455/welcome)
 ***
 #### Potential Error: "127.0.0.1 redirected you too many times..."
 
-The front-end service requires cookies. Please make sure cookies are enabled in your browser of choice.
+The front-end service requires cookies to work as expected. 
+1. Please make sure cookies are enabled in your browser of choice. Once enabled, reload the page. If the error still persists, close and re-open your browser.
+2. If you are still unable to load the page, try clearing cookies and cache in your browser.
 
-If cookies are enabled and you are still getting this error...
-1. Spin down the docker compose and clear all docker services:
-```
-docker-compose down
-docker container prune
-```
-2. Clear your cookies and cache in your browser.
-3. Then start the docker service again.
 ***
 Towards the bottom, under Account Management press [Sign Up](http://127.0.0.1:4455/registration) to create an account.
 
