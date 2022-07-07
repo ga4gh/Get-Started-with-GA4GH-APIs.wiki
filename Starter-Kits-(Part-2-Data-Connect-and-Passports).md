@@ -339,6 +339,39 @@ You should see your account's ID in the array of user IDs.
 
 ### 9. Grant visas to the newly created user
 
+#### i. Grant "1000GenomesIndividualsWithAmericanAncestry" visa to the new user
+> **HTTP METHOD:**
+> ```
+> PUT
+> ```
+> **REQUEST URL:**
+> ```
+> http://localhost:4501/admin/ga4gh/passport/v1/users/<USER_ID>
+> ```
+> **REQUEST HEADER:**
+> ```
+> Content-Type:application/json
+> ```
+> **REQUEST BODY (raw, JSON):**
+> ```
+> {
+>     "id": "<USER_ID>",
+>     "passportVisaAssertions": [
+>         {
+>             "status": "active",
+>             "passportVisa": {
+>                 "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
+>                 "visaName": "1000GenomesIndividualsWithAmericanAncestry",
+>                 "visaIssuer": "https://federatedgenomics.org/",
+>                 "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
+>                 "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
+>             }
+>         }
+>     ]
+> }
+> ```
+
+#### ii. Grant the remaining visas to the new user
 > **HTTP METHOD:**
 > ```
 > PUT
@@ -383,16 +416,6 @@ You should see your account's ID in the array of user IDs.
 >                 "visaIssuer": "https://federatedgenomics.org/",
 >                 "visaDescription": "Controls access to genomic data obtained from individuals with African ancestry",
 >                 "visaSecret": "582A164E2C5DA377F3E3F76158CE6"
->             }
->         },
->         {
->             "status": "active",
->             "passportVisa": {
->                 "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
->                 "visaName": "1000GenomesIndividualsWithAmericanAncestry",
->                 "visaIssuer": "https://federatedgenomics.org/",
->                 "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
->                 "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
 >             }
 >         },
 >         {
