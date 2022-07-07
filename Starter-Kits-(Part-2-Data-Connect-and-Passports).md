@@ -254,11 +254,11 @@ Find the detailed GA4GH Passports Specification [here](https://github.com/ga4gh-
 > **REQUEST BODY (raw, JSON):**
 > ```
 > {
->   "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
->   "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
+>   "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
+>   "visaName": "1000GenomesIndividualsWithAmericanAncestry",
 >   "visaIssuer": "https://federatedgenomics.org/",
->   "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry",
->   "visaSecret": "29CD6DFBB2684BAEACED3B1C6A7F4"
+>   "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
+>   "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
 > }
 > ```
 
@@ -289,11 +289,11 @@ Repeat the process for all the other visas (one-by-one):
 > **REQUEST BODY (raw, JSON):**
 > ```
 > {
->   "id": "b62249d0-d71d-42d2-9a67-55003fdae8ec",
->   "visaName": "1000GenomesIndividualsWithAmericanAncestry",
+>   "id": "6ecaef9e-d6bb-4d96-9aed-ca517ceed8a1",
+>   "visaName": "1000GenomesIndividualsWithEastAsianAncestry",
 >   "visaIssuer": "https://federatedgenomics.org/",
->   "visaDescription": "Controls access to genomic data obtained from individuals with American ancestry",
->   "visaSecret": "BF9CAB5D5157C5C21EBDEE6C91D91"
+>   "visaDescription": "Controls access to genomic data obtained from individuals with East Asian ancestry",
+>   "visaSecret": "29CD6DFBB2684BAEACED3B1C6A7F4"
 > }
 > ```
 
