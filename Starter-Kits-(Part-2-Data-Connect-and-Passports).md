@@ -219,7 +219,7 @@ Since, DRS data in this Part 2 of the tutorial is access controlled using Passpo
 > ```
 > **REQUEST BODY (raw, JSON):**
 > ```
-> {"selection": ["28ffe6386b78fffb7cd0a7b2d0a79846", "20d0bc8c7790bffb83c4400f0c615c52"]}
+> {"selection": ["28ffe6386b78fffb7cd0a7b2d0a79846", "0045077ccfaa91681480e96d7e7e7809"]}
 > ```
 
 ### 7. Create visas on the passport broker
@@ -455,7 +455,7 @@ You can confirm the validity of your JWT token by visiting https://jwt.io/ and p
 >     "selection":
 >     [
 >         "28ffe6386b78fffb7cd0a7b2d0a79846",
->         "20d0bc8c7790bffb83c4400f0c615c52"
+>         "0045077ccfaa91681480e96d7e7e7809"
 >     ],
 >     "passports":
 >     [
