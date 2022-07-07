@@ -128,7 +128,7 @@ python3 resources/drs/db-scripts/populate-drs.py
 
 ### 6. Explore DRS endpoints
 
-Find the detailed DRS Specification [here](https://github.com/ga4gh/data-repository-service-schemas)
+Find the detailed GA4GH DRS Specification [here](https://github.com/ga4gh/data-repository-service-schemas).
 
 #### i. GET service-info
 
@@ -188,7 +188,7 @@ This endpoint provides the details about any authorization required to access th
 
 ### 7. Explore WES Endpoints
 
-Find the detailed WES Specification [here](https://github.com/ga4gh/workflow-execution-service-schemas)
+Find the detailed GA4GH WES Specification [here](https://github.com/ga4gh/workflow-execution-service-schemas).
 
 #### i. GET service-info
 
