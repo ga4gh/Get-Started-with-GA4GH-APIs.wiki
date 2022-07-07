@@ -157,9 +157,9 @@ Find the detailed GA4GH Data Connect Specification [here](https://github.com/ga4
 drs://{host}/{id} -> http(s)://{host}/ga4gh/drs/v1/objects/{id}
 
 ```
-drs://localhost:5000/HG00740.1000genomes.lowcov.downsampled.cram ->
+drs://localhost:5000/28ffe6386b78fffb7cd0a7b2d0a79846 ->
 
-http://localhost:5000/ga4gh/drs/v1/objects/HG00740.1000genomes.lowcov.downsampled.cram
+http://localhost:5000/ga4gh/drs/v1/objects/28ffe6386b78fffb7cd0a7b2d0a79846
 ```
 
 ### 5. Add the broker and visa information to the DRS server and load 1000 genomes data into DRS
