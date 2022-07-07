@@ -416,7 +416,7 @@ Back in the [welcome page](http://127.0.0.1:4455/welcome) press [Get Passport To
 
 You can confirm the validity of your JWT token by visiting https://jwt.io/ and pasting the passport JWT token to examine its contents.
 
-### 11. Take this passport broker to DRS server to obtain access to DRS objects
+### 11. Take this passport token to DRS server to obtain access to DRS objects
 
 #### i. Request DRS object 
 
