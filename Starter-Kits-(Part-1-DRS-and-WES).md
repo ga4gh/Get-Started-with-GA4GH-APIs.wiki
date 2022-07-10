@@ -73,6 +73,11 @@ Delete any databases and temporary files from previous runs
 ./refresh.sh
 ```
 
+Create a directory on the host machine to store wes_runs
+```
+mkdir -p /tmp/shared/wes/
+```
+
 Deploy DRS and WES Starter Kits using docker-compose
 ```
 docker-compose up -d
