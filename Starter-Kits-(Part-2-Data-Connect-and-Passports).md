@@ -26,14 +26,14 @@ The participants will play the roles of
 
 ## Tutorial
 
-If you have not set up your environment, follow Tutorial Steps 1,2 from [Starter Kits Part 1](https://github.com/ga4gh/ismb-2022-ga4gh-tutorial/wiki/Starter-Kits-(Part-1-DRS-and-WES))
+If you have not set up your environment, follow Tutorial Steps 1,2 from [Starter Kits Part 1](https://github.com/ga4gh/Get-Started-with-GA4GH-APIs/wiki/Starter-Kits-(Part-1-DRS-and-WES))
 
 ### 1. Run Data Connect and Passport Starter Kit docker containers using docker-compose
 
 Enter the working directory for Starter Kits Part 2
 
 ```
-cd ismb-2022-ga4gh-tutorial/starterkits/part_2_dataconnect_passports
+cd Get-Started-with-GA4GH-APIs/starterkits/part_2_dataconnect_passports
 ```
 
 Delete any databases and temporary files from previous runs
