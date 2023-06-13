@@ -25,7 +25,7 @@ The participants will play the roles of
 
 Follow these [instructions](https://docs.google.com/document/d/1n3UjQ1m0B1fG3LHFDPXx1OUw2uMzms5uANK76cngDyc/edit?usp=sharing) document to set up your environment for this tutorial.) to set up your environment.
 
-Once the virtual environment "venvs/myga4gh" is activated, go to "Get-Started-with-GA4GH-APIs" directory and install the requirements
+Once the virtual environment "venvs/ga4ghsk" is activated, go to "Get-Started-with-GA4GH-APIs" directory and install the requirements
 
 If you have not already done so, clone the tutorial repository
 
